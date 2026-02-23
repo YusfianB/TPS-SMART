@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPS-SMART - Sistem Manajemen Tempat Pembuangan Sampah</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <i class="fas fa-recycle logo-icon"></i>
+                <h1 class="logo-text">TPS-SMART</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#map" class="nav-link">Peta</a>
+                <a href="#camera" class="nav-link">Kamera</a>
+                <a href="#report" class="nav-link">Lapor</a>
+                <a href="#about" class="nav-link">Tentang</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Animated Waste Items -->
+        <div class="leaves">
+            <i class="fas fa-bottle-water leaf"></i>
+            <i class="fas fa-cup-straw leaf"></i>
+            <i class="fas fa-bags-shopping leaf"></i>
+            <i class="fas fa-wine-bottle leaf"></i>
+            <i class="fas fa-box leaf"></i>
+            <i class="fas fa-bag-shopping leaf"></i>
+            <i class="fas fa-bottle-water leaf"></i>
+            <i class="fas fa-cup-straw leaf"></i>
+            <i class="fas fa-bags-shopping leaf"></i>
+            <i class="fas fa-box leaf"></i>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Manajemen Tempat Sampah Pintar</h2>
+                <p class="hero-subtitle">Pantau dan laporkan titik pengumpulan sampah secara real-time</p>
+                <button class="btn btn-primary" onclick="scrollToReport()">
+                    <i class="fas fa-plus-circle"></i> Laporkan Titik Sampah
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notifications Section -->
+    <section class="notifications" id="notifications">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-bell"></i> Notifikasi
+            </h2>
+            <div class="notification-list" id="notificationList">
+                <!-- Notifications will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Report Section -->
+    <section class="report-section" id="report">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-flag"></i> Laporkan Titik Sampah
+            </h2>
+            <div class="report-form-container">
+                <form class="report-form" id="reportForm">
+                    <div class="form-group">
+                        <label for="location">
+                            <i class="fas fa-map-marker-alt"></i> Lokasi
+                        </label>
+                        <input type="text" id="location" name="location" placeholder="Masukkan lokasi" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wasteType">
+                            <i class="fas fa-layer-group"></i> Jenis Sampah
+                        </label>
+                        <select id="wasteType" name="wasteType" required>
+                            <option value="">Pilih jenis sampah</option>
+                            <option value="general">Sampah Umum</option>
+                            <option value="recyclable">Dapat Didaur Ulang</option>
+                            <option value="organic">Organik</option>
+                            <option value="hazardous">Berbahaya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="capacity">
+                            <i class="fas fa-percent"></i> Tingkat Kapasitas
+                        </label>
+                        <select id="capacity" name="capacity" required>
+                            <option value="">Pilih kapasitas</option>
+                            <option value="low">0-30% (Rendah)</option>
+                            <option value="medium">31-70% (Sedang)</option>
+                            <option value="high">71-90% (Tinggi)</option>
+                            <option value="critical">91-100% (Kritis)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">
+                            <i class="fas fa-comment-alt"></i> Deskripsi
+                        </label>
+                        <textarea id="description" name="description" rows="4" placeholder="Berikan detail tambahan..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Kirim Laporan
+                    </button>
+                </form>
+                
+                <div class="report-info">
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>Cara Melaporkan</h3>
+                        <ul>
+                            <li>Berikan informasi lokasi yang akurat</li>
+                            <li>Pilih jenis sampah yang sesuai</li>
+                            <li>Perkirakan tingkat kapasitas</li>
+                            <li>Tambahkan detail yang relevan</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Privasi & Keamanan</h3>
+                        <ul>
+                            <li>Laporan Anda membantu meningkatkan layanan</li>
+                            <li>Data disimpan dengan aman</li>
+                            <li>Pelaporan anonim tersedia</li>
+                            <li>Tim respons 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Camera Control Section -->
+    <section class="camera-section" id="camera">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-video"></i> Smart Camera Monitoring
+            </h2>
+            <p class="section-subtitle">Pantau kondisi tempat sampah secara real-time melalui kamera pintar</p>
+            
+            <div class="camera-grid">
+                <!-- Camera Feed 1 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Alun-Alun Bangkalan
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/27ae60/ffffff?text=Camera+Feed+1" alt="Camera 1">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge warning">
+                                <i class="fas fa-trash-alt"></i> 85% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 2 menit lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 28°C</span>
+                    </div>
+                </div>
+
+                <!-- Camera Feed 2 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Pasar Bangkalan
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/2ecc71/ffffff?text=Camera+Feed+2" alt="Camera 2">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge normal">
+                                <i class="fas fa-trash-alt"></i> 45% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 1 menit lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 27°C</span>
+                    </div>
+                </div>
+
+                <!-- Camera Feed 3 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Terminal Bangkalan
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/e74c3c/ffffff?text=Camera+Feed+3" alt="Camera 3">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge critical">
+                                <i class="fas fa-trash-alt"></i> 95% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 30 detik lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 29°C</span>
+                    </div>
+                </div>
+
+                <!-- Camera Feed 4 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Pelabuhan Kamal
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/3498db/ffffff?text=Camera+Feed+4" alt="Camera 4">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge normal">
+                                <i class="fas fa-trash-alt"></i> 60% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 3 menit lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 26°C</span>
+                    </div>
+                </div>
+
+                <!-- Camera Feed 5 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Kampus UTM
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Camera+Feed+5" alt="Camera 5">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge critical">
+                                <i class="fas fa-trash-alt"></i> 92% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 1 menit lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 27°C</span>
+                    </div>
+                </div>
+
+                <!-- Camera Feed 6 -->
+                <div class="camera-card">
+                    <div class="camera-header">
+                        <div class="camera-status online">
+                            <i class="fas fa-circle"></i> Online
+                        </div>
+                        <div class="camera-name">
+                            <i class="fas fa-map-marker-alt"></i> Pantai Siring Kemuning
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <img src="https://via.placeholder.com/400x300/16a085/ffffff?text=Camera+Feed+6" alt="Camera 6">
+                        <div class="camera-overlay">
+                            <div class="capacity-badge warning">
+                                <i class="fas fa-trash-alt"></i> 75% Penuh
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="control-btn" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="control-btn" title="Snapshot"><i class="fas fa-camera"></i></button>
+                            <button class="control-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="camera-info">
+                        <span><i class="fas fa-clock"></i> Update: 4 menit lalu</span>
+                        <span><i class="fas fa-thermometer-half"></i> 25°C</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Features -->
+            <div class="camera-features">
+                <div class="feature-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>Monitoring 24/7</h4>
+                    <p>Pantau kondisi sampah kapan saja</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bell"></i>
+                    <h4>Alert Otomatis</h4>
+                    <p>Notifikasi saat kapasitas penuh</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Analisis Data</h4>
+                    <p>Laporan penggunaan harian</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Keamanan Tinggi</h4>
+                    <p>Enkripsi data end-to-end</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-map-marked-alt"></i> Peta Lokasi Tempat Sampah
+            </h2>
+            <p class="section-subtitle">Lihat lokasi semua titik pengumpulan sampah di Bangkalan</p>
+            
+            <div class="map-controls">
+                <button class="btn-map" disabled style="opacity: 0.6; cursor: not-allowed;">
+                    <i class="fas fa-location-arrow"></i> Pusat Peta
+                </button>
+                <button class="btn-map" disabled style="opacity: 0.6; cursor: not-allowed;">
+                    <i class="fas fa-layer-group"></i> Ubah Tampilan
+                </button>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-fake">
+                    <div class="map-placeholder-content">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Peta Lokasi Tempat Sampah</h3>
+                        <p>Bangkalan, Madura</p>
+                        <div class="map-markers">
+                            <span class="marker-dot" style="top: 30%; left: 45%;"></span>
+                            <span class="marker-dot" style="top: 40%; left: 35%;"></span>
+                            <span class="marker-dot" style="top: 55%; left: 60%;"></span>
+                            <span class="marker-dot" style="top: 25%; left: 70%;"></span>
+                            <span class="marker-dot" style="top: 65%; left: 50%;"></span>
+                            <span class="marker-dot" style="top: 50%; left: 25%;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Waste Point Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-trash-alt stat-icon"></i>
+                    <h3 class="stat-number">6</h3>
+                    <p class="stat-label">Total Titik</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle stat-icon green"></i>
+                    <h3 class="stat-number">2</h3>
+                    <p class="stat-label">Tersedia</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle stat-icon orange"></i>
+                    <h3 class="stat-number">2</h3>
+                    <p class="stat-label">Hampir Penuh</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-times-circle stat-icon red"></i>
+                    <h3 class="stat-number">2</h3>
+                    <p class="stat-label">Kritis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        <h3>TPS-SMART</h3>
+                    </div>
+                    <p>Manajemen tempat sampah pintar untuk masa depan yang lebih bersih dan hijau.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#map">Peta</a></li>
+                        <li><a href="#camera">Kamera</a></li>
+                        <li><a href="#report">Lapor</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> +62 (031) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@tpssmart.id</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Raya Bangkalan No. 123, Madura</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TPS-SMART. Hak Cipta Dilindungi. | <a href="#">Kebijakan Privasi</a> | <a href="#">Syarat Layanan</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon success"></i>
+            <h3>Laporan Berhasil Dikirim!</h3>
+            <p>Terima kasih telah membantu menjaga kebersihan lingkungan.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
